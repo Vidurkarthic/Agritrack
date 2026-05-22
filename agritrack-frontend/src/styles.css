@@ -1,0 +1,51 @@
+html, body { height: 100%; margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f7fa; }
+
+.sidebar {
+  background: #1e3a5f;
+  color: #fff;
+  min-height: 100vh;
+  padding-top: 1rem;
+}
+.sidebar a {
+  color: #cfd8e3;
+  text-decoration: none;
+  display: block;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid transparent;
+}
+.sidebar a:hover, .sidebar a.active {
+  background: #2a4a73;
+  color: #fff;
+  border-left-color: #4caf50;
+}
+.sidebar .brand {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem 1rem;
+  border-bottom: 1px solid #2a4a73;
+  margin-bottom: 0.5rem;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #e3e6eb;
+  padding: 0.65rem 1.25rem;
+}
+.page-title { font-size: 1.4rem; font-weight: 600; color: #1e3a5f; }
+.card-stat { border-left: 4px solid #4caf50; }
+.card-stat .label { color: #6c757d; font-size: 0.85rem; }
+.card-stat .value { font-size: 1.6rem; font-weight: 600; color: #1e3a5f; }
+.table thead th { background: #f1f4f8; color: #1e3a5f; }
+.auth-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a5f 0%, #4caf50 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.auth-card {
+  background: #fff; padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  width: 100%; max-width: 420px;
+}
+.auth-card h2 { color: #1e3a5f; font-weight: 600; margin-bottom: 1.5rem; }
+.badge-role { font-size: 0.75rem; }

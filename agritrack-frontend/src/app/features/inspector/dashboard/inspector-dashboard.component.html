@@ -1,0 +1,63 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Quality Inspector</small>
+  </div>
+  <span class="badge bg-success">INSPECTOR</span>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body"><div class="label">Inspections</div><div class="value">{{ inspections.length }}</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#dc3545;">
+      <div class="card-body"><div class="label">Spoilage events</div><div class="value">{{ spoilage.length }} <small class="text-muted" style="font-size:0.7rem;">({{ totalSpoiledKg | number:'1.0-0' }} kg)</small></div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#198754;">
+      <div class="card-body"><div class="label">Certificates issued</div><div class="value">{{ certs.length }}</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+      <div class="card-body"><div class="label">Active certificates</div><div class="value">{{ activeCerts }}</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <a routerLink="/inspector/inspections" class="text-decoration-none">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5><i class="bi bi-search text-primary"></i> Inspections</h5>
+          <p class="text-muted small mb-0">Record condition rating and findings on consignments.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a routerLink="/inspector/spoilage" class="text-decoration-none">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5><i class="bi bi-x-octagon text-danger"></i> Spoilage Records</h5>
+          <p class="text-muted small mb-0">Log spoilage with reason &mdash; auto-marks the consignment as SPOILED.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a routerLink="/inspector/certificates" class="text-decoration-none">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5><i class="bi bi-patch-check text-success"></i> Compliance Certificates</h5>
+          <p class="text-muted small mb-0">Issue certificates for consignments that pass inspection.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

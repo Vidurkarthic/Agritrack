@@ -1,0 +1,75 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Warehouse Operator Console</small>
+  </div>
+  <span class="badge bg-success">WAREHOUSE</span>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body">
+        <div class="label">Warehouses</div>
+        <div class="value">{{ warehouses.length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+      <div class="card-body">
+        <div class="label">Total Capacity</div>
+        <div class="value">{{ totalCapacityTon | number:'1.0-1' }} ton</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#ffc107;">
+      <div class="card-body">
+        <div class="label">Slots (occ / total)</div>
+        <div class="value">{{ occupiedSlots }} / {{ totalSlots }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#198754;">
+      <div class="card-body">
+        <div class="label">Utilization</div>
+        <div class="value">{{ utilization }}%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- List -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="card-title mb-0">Warehouse Overview</h5>
+      <small class="text-muted"><i class="bi bi-info-circle"></i> Warehouses are configured by Admin</small>
+    </div>
+
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+    <div *ngIf="!loading && warehouses.length === 0" class="text-muted">
+      No warehouses configured yet. Please ask an administrator to add warehouses before you can manage slots, conditions, or movements.
+    </div>
+
+    <div *ngIf="!loading && warehouses.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Name</th><th>Location</th><th>Capacity</th><th>Slots</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let w of warehouses">
+            <td><strong>{{ w.name }}</strong> <small class="text-muted">#{{ w.warehouseId }}</small></td>
+            <td>{{ w.location }}</td>
+            <td>{{ w.capacityTon }} ton</td>
+            <td>{{ w.occupiedSlots }} / {{ w.totalSlots }}</td>
+            <td><span class="badge" [ngClass]="statusBadge(w.status)">{{ w.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

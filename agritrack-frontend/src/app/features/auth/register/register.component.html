@@ -1,0 +1,41 @@
+<div class="auth-bg">
+  <div class="auth-card">
+    <h2 class="text-center">Create account</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" formControlName="name">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input type="text" class="form-control" formControlName="phone">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" formControlName="password">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Role</label>
+        <select class="form-select" formControlName="role">
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+
+      <div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+      <div class="alert alert-success py-2 small" *ngIf="success">{{ success }}</div>
+
+      <button class="btn btn-primary w-100" [disabled]="loading">
+        {{ loading ? 'Creating...' : 'Register' }}
+      </button>
+
+      <div class="text-center mt-3 small">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </div>
+    </form>
+  </div>
+</div>

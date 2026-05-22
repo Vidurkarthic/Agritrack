@@ -1,0 +1,92 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">Warehouses</h3>
+  <button class="btn btn-success" *ngIf="mode === 'none'" (click)="openCreate()">
+    <i class="bi bi-plus-circle"></i> New Warehouse
+  </button>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success py-2 small" *ngIf="success">{{ success }}</div>
+
+<!-- CREATE -->
+<div *ngIf="mode === 'create'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-plus-circle text-success"></i> New Warehouse</h5>
+    <form [formGroup]="createForm" (ngSubmit)="submitCreate()">
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">Name</label>
+          <input class="form-control" formControlName="name" placeholder="e.g. Central Cold Store"></div>
+        <div class="col-md-4"><label class="form-label">Location</label>
+          <input class="form-control" formControlName="location"></div>
+        <div class="col-md-4"><label class="form-label">Capacity (Ton)</label>
+          <input type="number" class="form-control" formControlName="capacityTon" min="0.1" step="0.1"></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving">{{ saving ? 'Creating...' : 'Create' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- EDIT -->
+<div *ngIf="mode === 'edit'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-pencil text-primary"></i> Edit Warehouse #{{ editingId }}</h5>
+    <form [formGroup]="editForm" (ngSubmit)="submitEdit()">
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label">Name</label>
+          <input class="form-control" formControlName="name"></div>
+        <div class="col-md-3"><label class="form-label">Location</label>
+          <input class="form-control" formControlName="location"></div>
+        <div class="col-md-3"><label class="form-label">Capacity (Ton)</label>
+          <input type="number" class="form-control" formControlName="capacityTon" min="0.1" step="0.1"></div>
+        <div class="col-md-3"><label class="form-label">Status</label>
+          <select class="form-select" formControlName="status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+            <option value="MAINTENANCE">MAINTENANCE</option>
+          </select></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading warehouses...</div>
+    <div *ngIf="!loading && warehouses.length === 0" class="text-muted">No warehouses yet. Click <strong>New Warehouse</strong> to add one.</div>
+
+    <div *ngIf="!loading && warehouses.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Location</th><th>Capacity</th><th>Slots</th><th>Utilization</th><th>Status</th><th class="text-end">Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let w of warehouses">
+            <td>#{{ w.warehouseId }}</td>
+            <td><strong>{{ w.name }}</strong></td>
+            <td>{{ w.location }}</td>
+            <td>{{ w.capacityTon }} ton</td>
+            <td>{{ w.occupiedSlots }} / {{ w.totalSlots }}</td>
+            <td style="min-width:120px;">
+              <div class="progress" style="height:8px;">
+                <div class="progress-bar bg-success" [style.width.%]="utilization(w)"></div>
+              </div>
+              <small class="text-muted">{{ utilization(w) }}%</small>
+            </td>
+            <td><span class="badge" [ngClass]="statusBadge(w.status)">{{ w.status }}</span></td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary" (click)="openEdit(w)" title="Edit"><i class="bi bi-pencil"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

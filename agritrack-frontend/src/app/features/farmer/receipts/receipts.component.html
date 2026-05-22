@@ -1,0 +1,72 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">Intake Receipts</h3>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success py-2 small" *ngIf="success">{{ success }}</div>
+
+<div class="row g-3">
+  <!-- LEFT: consignment list -->
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase small">My Consignments</h6>
+        <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+        <div *ngIf="!loading && consignments.length === 0" class="text-muted">No consignments to receipt.</div>
+        <table *ngIf="!loading && consignments.length > 0" class="table table-sm table-hover align-middle">
+          <thead><tr><th>ID</th><th>Produce</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let c of consignments" [class.table-active]="selectedConsignmentId === c.consignmentId">
+              <td>#{{ c.consignmentId }}</td>
+              <td>{{ c.produceType }}</td>
+              <td><small>{{ c.status }}</small></td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="view(c)" title="View"><i class="bi bi-eye"></i></button>
+                <button class="btn btn-sm btn-outline-success" (click)="openCreate(c)" title="Generate receipt"><i class="bi bi-plus-circle"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: receipt detail or create form -->
+  <div class="col-md-6">
+    <div class="card shadow-sm" *ngIf="selectedReceipt">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-receipt text-success"></i> Intake Receipt #{{ selectedReceipt.receiptId }}</h5>
+        <dl class="row mb-0">
+          <dt class="col-sm-5">Consignment</dt><dd class="col-sm-7">#{{ selectedReceipt.consignmentId }}</dd>
+          <dt class="col-sm-5">Received Quantity</dt><dd class="col-sm-7">{{ selectedReceipt.receivedQuantityKg }} Kg</dd>
+          <dt class="col-sm-5">Received By</dt><dd class="col-sm-7">{{ selectedReceipt.receivedBy }}</dd>
+          <dt class="col-sm-5">Received At</dt><dd class="col-sm-7">{{ selectedReceipt.receivedAt | date:'medium' }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card shadow-sm" *ngIf="creatingForId !== null">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-plus-circle text-success"></i> Generate Receipt &mdash; #{{ creatingForId }}</h5>
+        <form [formGroup]="createForm" (ngSubmit)="submitCreate()">
+          <div class="mb-3">
+            <label class="form-label">Received Quantity (Kg)</label>
+            <input type="number" class="form-control" formControlName="receivedQuantityKg" min="0.1" step="0.1">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Received At</label>
+            <input type="datetime-local" class="form-control" formControlName="receivedAt">
+          </div>
+          <button class="btn btn-primary me-2" [disabled]="saving">{{ saving ? 'Saving...' : 'Create receipt' }}</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm" *ngIf="!selectedReceipt && creatingForId === null">
+      <div class="card-body text-muted">
+        <i class="bi bi-info-circle"></i> Pick a consignment on the left to view or generate its intake receipt.
+      </div>
+    </div>
+  </div>
+</div>

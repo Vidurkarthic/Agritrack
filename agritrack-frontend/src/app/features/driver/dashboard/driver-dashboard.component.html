@@ -1,0 +1,73 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Driver Console</small>
+  </div>
+  <span class="badge bg-success">DRIVER</span>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body">
+        <div class="label">Total Manifests</div>
+        <div class="value">{{ manifests.length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+      <div class="card-body">
+        <div class="label">In Transit</div>
+        <div class="value">{{ count('IN_TRANSIT') }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#198754;">
+      <div class="card-body">
+        <div class="label">Delivered</div>
+        <div class="value">{{ count('DELIVERED') + count('CLOSED') }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#ffc107;">
+      <div class="card-body">
+        <div class="label">Trips Logged</div>
+        <div class="value">{{ trips.length }} <small class="text-muted" style="font-size:0.7rem;">({{ totalDistance | number:'1.0-0' }} km)</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Active manifests -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="card-title mb-0">Active Manifests</h5>
+      <a routerLink="/driver/manifests" class="btn btn-sm btn-outline-primary">View all</a>
+    </div>
+
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+    <div *ngIf="!loading && activeManifests.length === 0" class="text-muted">No active manifests &mdash; you're all caught up.</div>
+
+    <div *ngIf="!loading && activeManifests.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>ID</th><th>Route</th><th>Vehicle</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let m of activeManifests">
+            <td>#{{ m.manifestId }}</td>
+            <td>Route #{{ m.routeId }}</td>
+            <td><strong>{{ m.vehicleRegNumber }}</strong></td>
+            <td><span class="badge" [ngClass]="manifestBadge(m.status)">{{ m.status }}</span></td>
+            <td><small class="text-muted">{{ m.createdAt | date:'short' }}</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <h3 class="page-title mb-0">Cold-Chain Condition Logs</h3>
+  <button class="btn btn-success" *ngIf="selectedSlotId != null && !showCreate" (click)="openCreate()">
+    <i class="bi bi-plus-circle"></i> Log Reading
+  </button>
+</div>
+
+<div class="row g-2 mb-3">
+  <div class="col-md-6">
+    <label class="form-label small text-muted">Warehouse</label>
+    <select class="form-select" [ngModel]="selectedWarehouseId" (ngModelChange)="selectWarehouse($event)" name="wh">
+      <option *ngFor="let w of warehouses" [ngValue]="w.warehouseId">{{ w.name }} (#{{ w.warehouseId }})</option>
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label small text-muted">Storage Slot</label>
+    <select class="form-select" [ngModel]="selectedSlotId" (ngModelChange)="selectSlot($event)" name="slot" [disabled]="slots.length === 0">
+      <option *ngFor="let s of slots" [ngValue]="s.slotId">{{ s.slotCode }} (#{{ s.slotId }}) &mdash; {{ s.status }}</option>
+    </select>
+  </div>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success py-2 small" *ngIf="success">{{ success }}</div>
+
+<div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading warehouses...</div>
+<div *ngIf="!loading && warehouses.length === 0" class="alert alert-warning">
+  <i class="bi bi-exclamation-circle"></i> No warehouses configured yet. Please ask an administrator to add a warehouse first.
+</div>
+<div *ngIf="!loading && warehouses.length > 0 && slots.length === 0 && !loadingSlots" class="alert alert-warning">
+  <i class="bi bi-exclamation-circle"></i> This warehouse has no storage slots yet.
+  <a routerLink="/warehouse/slots" class="alert-link">Add a slot</a> first.
+</div>
+
+<!-- CREATE form -->
+<div *ngIf="showCreate" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-thermometer-half text-success"></i> New Condition Reading</h5>
+    <form [formGroup]="createForm" (ngSubmit)="submitCreate()">
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label">Temperature (°C)</label>
+          <input type="number" class="form-control" formControlName="temperatureC" step="0.1"></div>
+        <div class="col-md-3"><label class="form-label">Humidity (%)</label>
+          <input type="number" class="form-control" formControlName="humidityPct" min="0" max="100" step="1"></div>
+        <div class="col-md-3"><label class="form-label">Status</label>
+          <select class="form-select" formControlName="status">
+            <option value="NORMAL">NORMAL</option>
+            <option value="WARNING">WARNING</option>
+            <option value="BREACH">BREACH</option>
+          </select></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving">{{ saving ? 'Saving...' : 'Save Reading' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="card shadow-sm" *ngIf="selectedSlotId != null">
+  <div class="card-body">
+    <div *ngIf="loadingLogs" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading logs...</div>
+    <div *ngIf="!loadingLogs && logs.length === 0" class="text-muted">No condition readings yet for this slot.</div>
+
+    <div *ngIf="!loadingLogs && logs.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>Log ID</th><th>Slot</th><th>Temperature (°C)</th><th>Humidity (%)</th><th>Status</th><th>Recorded By</th><th>Recorded At</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of logs">
+            <td>#{{ l.logId }}</td>
+            <td>{{ l.slotCode }}</td>
+            <td>{{ l.temperatureC }}</td>
+            <td>{{ l.humidityPct }}</td>
+            <td><span class="badge" [ngClass]="conditionBadge(l.status)">{{ l.status }}</span></td>
+            <td><small>{{ l.recordedBy }}</small></td>
+            <td><small class="text-muted">{{ l.recordedAt | date:'medium' }}</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">Route Conflicts</h3>
+  <button class="btn btn-outline-primary btn-sm" (click)="load()" [disabled]="loading">
+    <i class="bi bi-arrow-clockwise"></i> Refresh
+  </button>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Checking conflicts...</div>
+    <div *ngIf="!loading && conflicts.length === 0" class="text-success">
+      <i class="bi bi-check-circle-fill"></i> No route conflicts detected. All scheduled routes are clear.
+    </div>
+
+    <div *ngIf="!loading && conflicts.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>Route</th><th>Vehicle</th><th>Window</th><th>Conflicts with</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of conflicts" class="table-warning">
+            <td>#{{ c.routeId }}</td>
+            <td><strong>{{ c.vehicleRegNumber }}</strong> <small class="text-muted">(#{{ c.vehicleId }})</small></td>
+            <td><small>{{ c.startAt | date:'short' }} &rarr; {{ c.endAt | date:'short' }}</small></td>
+            <td>Route #{{ c.conflictingRouteId }}</td>
+            <td><small>{{ c.conflictReason }}</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

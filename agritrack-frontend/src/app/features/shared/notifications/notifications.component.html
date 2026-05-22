@@ -1,0 +1,37 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">
+    Notifications
+    <small class="text-muted" *ngIf="unreadCount > 0">({{ unreadCount }} unread)</small>
+  </h3>
+  <button class="btn btn-outline-primary btn-sm" (click)="load()" [disabled]="loading">
+    <i class="bi bi-arrow-clockwise"></i> Refresh
+  </button>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+    <div *ngIf="!loading && notifications.length === 0" class="text-muted">No notifications yet.</div>
+
+    <div *ngIf="!loading && notifications.length > 0" class="list-group list-group-flush">
+      <div *ngFor="let n of notifications"
+           class="list-group-item d-flex justify-content-between align-items-start"
+           [class.fw-bold]="(n.status || '').toUpperCase() === 'UNREAD'">
+        <div class="me-3">
+          <div class="d-flex gap-2 align-items-center mb-1">
+            <span class="badge" [ngClass]="categoryBadge(n.category)">{{ n.category }}</span>
+            <small class="text-muted">{{ n.createdAt | date:'short' }}</small>
+            <small class="text-muted">· Entity #{{ n.entityId }}</small>
+          </div>
+          <div>{{ n.message }}</div>
+        </div>
+        <button class="btn btn-sm btn-outline-success" *ngIf="(n.status || '').toUpperCase() === 'UNREAD'" (click)="markRead(n)" title="Mark as read">
+          <i class="bi bi-check2"></i>
+        </button>
+        <span *ngIf="(n.status || '').toUpperCase() === 'READ'" class="badge bg-light text-muted">read</span>
+      </div>
+    </div>
+  </div>
+</div>

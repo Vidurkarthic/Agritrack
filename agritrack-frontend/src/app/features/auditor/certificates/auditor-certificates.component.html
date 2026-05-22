@@ -1,0 +1,36 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">Compliance Certificates</h3>
+  <button class="btn btn-outline-primary btn-sm" (click)="load()" [disabled]="loading">
+    <i class="bi bi-arrow-clockwise"></i> Refresh
+  </button>
+</div>
+
+<div class="alert alert-info py-2 small">
+  <i class="bi bi-info-circle"></i> Read-only view of compliance certificates issued by inspectors.
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+    <div *ngIf="!loading && certs.length === 0" class="text-muted">No certificates issued.</div>
+
+    <div *ngIf="!loading && certs.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>Cert ID</th><th>Consignment</th><th>Produce</th><th>Issued By</th><th>Issued At</th><th>File</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let c of certs">
+            <td>#{{ c.certId }}</td>
+            <td>#{{ c.consignmentId }}</td>
+            <td>{{ c.produceType || '—' }}</td>
+            <td>{{ c.issuedBy }}</td>
+            <td><small class="text-muted">{{ c.issuedAt | date:'short' }}</small></td>
+            <td><code>{{ c.fileUri }}</code></td>
+            <td><span class="badge" [ngClass]="certBadge(c.status)">{{ c.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

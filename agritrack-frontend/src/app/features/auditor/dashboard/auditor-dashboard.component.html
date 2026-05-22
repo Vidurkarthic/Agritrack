@@ -1,0 +1,45 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Compliance &amp; Audit</small>
+  </div>
+  <span class="badge bg-dark">AUDITOR</span>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm"><div class="card-body"><div class="label">Audit log entries</div><div class="value">{{ logs.length }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;"><div class="card-body"><div class="label">Audit packages</div><div class="value">{{ packages.length }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#198754;"><div class="card-body"><div class="label">Certificates</div><div class="value">{{ certs.length }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#ffc107;"><div class="card-body"><div class="label">Reports</div><div class="value">{{ reports.length }}</div></div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <a routerLink="/auditor/audit-logs" class="text-decoration-none">
+      <div class="card shadow-sm h-100"><div class="card-body"><h6><i class="bi bi-shield-lock text-primary"></i> Audit Logs</h6><small class="text-muted">Append-only system trail</small></div></div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a routerLink="/auditor/packages" class="text-decoration-none">
+      <div class="card shadow-sm h-100"><div class="card-body"><h6><i class="bi bi-archive text-success"></i> Audit Packages</h6><small class="text-muted">Generate exportable bundles</small></div></div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a routerLink="/auditor/certificates" class="text-decoration-none">
+      <div class="card shadow-sm h-100"><div class="card-body"><h6><i class="bi bi-patch-check text-info"></i> Certificates</h6><small class="text-muted">Compliance certificates issued</small></div></div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a routerLink="/auditor/reports" class="text-decoration-none">
+      <div class="card shadow-sm h-100"><div class="card-body"><h6><i class="bi bi-graph-up text-warning"></i> Reports</h6><small class="text-muted">Regulatory reports</small></div></div>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Transport Dispatcher</small>
+  </div>
+  <span class="badge bg-success">DISPATCHER</span>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body">
+        <div class="label">Total Routes</div>
+        <div class="value">{{ routes.length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+      <div class="card-body">
+        <div class="label">In Progress</div>
+        <div class="value">{{ count('IN_PROGRESS') }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#6c757d;">
+      <div class="card-body">
+        <div class="label">Vehicles Available</div>
+        <div class="value">{{ vehicles.length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#dc3545;">
+      <div class="card-body">
+        <div class="label">Route Conflicts</div>
+        <div class="value">{{ conflicts.length }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Conflicts banner -->
+<div *ngIf="conflicts.length > 0" class="alert alert-warning d-flex justify-content-between align-items-center">
+  <span><i class="bi bi-exclamation-triangle-fill"></i> <strong>{{ conflicts.length }}</strong> route conflict(s) detected.</span>
+  <a routerLink="/dispatcher/conflicts" class="alert-link">Review conflicts &rarr;</a>
+</div>
+
+<!-- Recent routes -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="card-title mb-0">Recent Routes</h5>
+      <a routerLink="/dispatcher/routes" class="btn btn-sm btn-outline-primary">View all</a>
+    </div>
+
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+    <div *ngIf="!loading && recentRoutes.length === 0" class="text-muted">
+      No routes yet.
+      <a routerLink="/dispatcher/routes" class="alert-link">Schedule your first route</a>.
+    </div>
+
+    <div *ngIf="!loading && recentRoutes.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>ID</th><th>Vehicle</th><th>Start</th><th>End</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let r of recentRoutes">
+            <td>#{{ r.routeId }}</td>
+            <td><strong>{{ r.vehicleRegNumber }}</strong></td>
+            <td><small>{{ r.startAt | date:'short' }}</small></td>
+            <td><small>{{ r.endAt | date:'short' }}</small></td>
+            <td><span class="badge" [ngClass]="statusBadge(r.status)">{{ r.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

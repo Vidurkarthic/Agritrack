@@ -1,0 +1,132 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">My Consignments</h3>
+  <button class="btn btn-success" *ngIf="farmer && mode === 'none'" (click)="openCreate()">
+    <i class="bi bi-plus-circle"></i> New Consignment
+  </button>
+</div>
+
+<div *ngIf="noProfile" class="alert alert-warning">
+  <i class="bi bi-exclamation-circle"></i>
+  You need to complete your farmer profile before creating consignments.
+  <a routerLink="/farmer/profile" class="alert-link ms-1">Go to profile</a>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success py-2 small" *ngIf="success">{{ success }}</div>
+
+<!-- CREATE form -->
+<div *ngIf="mode === 'create'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-plus-circle text-success"></i> New Consignment</h5>
+    <form [formGroup]="createForm" (ngSubmit)="submitCreate()">
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">Produce Type</label>
+          <input class="form-control" formControlName="produceType" placeholder="e.g. Tomato"></div>
+        <div class="col-md-4"><label class="form-label">Quantity (Kg)</label>
+          <input type="number" class="form-control" formControlName="quantityKg" min="0.1" step="0.1"></div>
+        <div class="col-md-4"><label class="form-label">Harvest Date</label>
+          <input type="date" class="form-control" formControlName="harvestDate"></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving"><i class="bi bi-check2"></i> {{ saving ? 'Creating...' : 'Create' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- EDIT form -->
+<div *ngIf="mode === 'edit'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-pencil text-primary"></i> Edit Consignment #{{ editingId }}</h5>
+    <form [formGroup]="editForm" (ngSubmit)="submitEdit()">
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">Produce Type</label>
+          <input class="form-control" formControlName="produceType"></div>
+        <div class="col-md-4"><label class="form-label">Quantity (Kg)</label>
+          <input type="number" class="form-control" formControlName="quantityKg" min="0.1" step="0.1"></div>
+        <div class="col-md-4"><label class="form-label">Harvest Date</label>
+          <input type="date" class="form-control" formControlName="harvestDate"></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving"><i class="bi bi-check2"></i> {{ saving ? 'Saving...' : 'Save' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- STATUS form -->
+<div *ngIf="mode === 'status'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-arrow-repeat text-warning"></i> Change Status &mdash; Consignment #{{ editingId }}</h5>
+    <form [formGroup]="statusForm" (ngSubmit)="submitStatus()">
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">New Status</label>
+          <select class="form-select" formControlName="status">
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving">{{ saving ? 'Updating...' : 'Update Status' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CLOSE form -->
+<div *ngIf="mode === 'close'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-archive text-dark"></i> Close Consignment #{{ editingId }}</h5>
+    <form [formGroup]="closeForm" (ngSubmit)="submitClose()">
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">Final Status</label>
+          <select class="form-select" formControlName="finalStatus">
+            <option value="DELIVERED">DELIVERED</option>
+            <option value="SPOILED">SPOILED</option>
+            <option value="CLOSED">CLOSED</option>
+          </select></div>
+        <div class="col-md-8"><label class="form-label">Notes</label>
+          <input class="form-control" formControlName="notes" placeholder="Closing notes"></div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-dark me-2" [disabled]="saving">{{ saving ? 'Closing...' : 'Close Consignment' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="card shadow-sm" *ngIf="!noProfile">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading consignments...</div>
+    <div *ngIf="!loading && consignments.length === 0" class="text-muted">No consignments yet. Click <strong>New Consignment</strong> to get started.</div>
+
+    <div *ngIf="!loading && consignments.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>ID</th><th>Produce</th><th>Qty (Kg)</th><th>Harvest Date</th><th>Status</th><th>Created</th><th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of consignments">
+            <td>#{{ c.consignmentId }}</td>
+            <td>{{ c.produceType }}</td>
+            <td>{{ c.quantityKg }}</td>
+            <td>{{ c.harvestDate }}</td>
+            <td><span class="badge" [ngClass]="statusBadge(c.status)">{{ c.status }}</span></td>
+            <td><small class="text-muted">{{ c.createdAt | date:'short' }}</small></td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary me-1" (click)="openEdit(c)" title="Edit"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-warning me-1" (click)="openStatus(c)" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+              <button class="btn btn-sm btn-outline-dark" (click)="openClose(c)" title="Close"><i class="bi bi-archive"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

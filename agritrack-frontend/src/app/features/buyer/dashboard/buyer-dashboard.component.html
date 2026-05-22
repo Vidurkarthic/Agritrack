@@ -1,0 +1,59 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Buyer Portal</small>
+  </div>
+  <span class="badge bg-success">BUYER</span>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body"><div class="label">Total Manifests</div><div class="value">{{ manifests.length }}</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+      <div class="card-body"><div class="label">In Transit</div><div class="value">{{ count('IN_TRANSIT') }}</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#ffc107;">
+      <div class="card-body"><div class="label">Awaiting Your Confirm</div><div class="value">{{ awaitingConfirm.length }}</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#198754;">
+      <div class="card-body"><div class="label">Confirmed</div><div class="value">{{ count('CLOSED') }}</div></div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="awaitingConfirm.length > 0" class="alert alert-warning d-flex justify-content-between align-items-center">
+  <span><i class="bi bi-clock-history"></i> <strong>{{ awaitingConfirm.length }}</strong> manifest(s) delivered and waiting for your confirmation.</span>
+  <a routerLink="/buyer/manifests" class="alert-link">Review them &rarr;</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="card-title mb-0">Recent Manifests</h5>
+      <a routerLink="/buyer/manifests" class="btn btn-sm btn-outline-primary">View all</a>
+    </div>
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+    <div *ngIf="!loading && manifests.length === 0" class="text-muted">No manifests yet.</div>
+    <div *ngIf="!loading && manifests.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>ID</th><th>Route</th><th>Vehicle</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let m of manifests.slice(0, 5)">
+            <td>#{{ m.manifestId }}</td>
+            <td>Route #{{ m.routeId }}</td>
+            <td>{{ m.vehicleRegNumber }}</td>
+            <td><span class="badge" [ngClass]="manifestBadge(m.status)">{{ m.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

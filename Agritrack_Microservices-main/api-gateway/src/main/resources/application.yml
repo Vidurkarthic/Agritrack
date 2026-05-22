@@ -1,0 +1,78 @@
+# server:
+#   port: 8080
+
+# spring:
+#   application:
+#     name: api-gateway
+#   cloud:
+#     gateway:
+#       discovery:
+#         locator:
+#           enabled: true
+#           lower-case-service-id: true
+#       routes:
+#         # Auth Service
+#         - id: auth-service
+#           uri: lb://auth-service
+#           predicates:
+#             - Path=/auth/**
+#           filters:
+#             - AuthenticationFilter
+
+#         # Farmer Service
+#         - id: farmer-service
+#           uri: lb://farmer-service
+#           predicates:
+#             - Path=/farmers/**, /consignments/**
+#           filters:
+#             - AuthenticationFilter
+
+#         # Warehouse Service
+#         - id: warehouse-service
+#           uri: lb://warehouse-service
+#           predicates:
+#             - Path=/warehouses/**
+#           filters:
+#             - AuthenticationFilter
+
+#         # Transport Service
+#         - id: transport-service
+#           uri: lb://transport-service
+#           predicates:
+#             - Path=/vehicles/**, /routes/**
+#           filters:
+#             - AuthenticationFilter
+
+#         # Delivery Service
+#         - id: delivery-service
+#           uri: lb://delivery-service
+#           predicates:
+#             - Path=/delivery/**
+#           filters:
+#             - AuthenticationFilter
+
+#         # Inspection Service
+#         - id: inspection-service
+#           uri: lb://inspection-service
+#           predicates:
+#             - Path=/inspections/**, /spoilage/**, /compliance/**
+#           filters:
+#             - AuthenticationFilter
+
+#         # Notification Service
+#         - id: notification-service
+#           uri: lb://notification-service
+#           predicates:
+#             - Path=/notifications/**, /tasks/**, /kpis/**, /reports/**, /audit-packages/**, /analytics/**
+#           filters:
+#             - AuthenticationFilter
+
+# jwt:
+#   secret: dGhpc0lzQVNlY3JldEtleUZvckFncmlUcmFja0pXVEF1dGhlbnRpY2F0aW9u
+
+# eureka:
+#   client:
+#     service-url:
+#       defaultZone: http://localhost:8761/eureka/
+#   instance:
+#     prefer-ip-address: true

@@ -1,0 +1,54 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted">Administrator Panel</small>
+  </div>
+  <span class="badge bg-danger">ADMIN</span>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm"><div class="card-body"><div class="label">Total Users</div><div class="value">{{ users.length }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;"><div class="card-body"><div class="label">Warehouses</div><div class="value">{{ warehouses.length }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#ffc107;"><div class="card-body"><div class="label">Vehicles</div><div class="value">{{ vehicles.length }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#198754;"><div class="card-body"><div class="label">KPIs Tracked</div><div class="value">{{ kpis.length }}</div></div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Users by Role</h5>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge bg-success px-3 py-2">Farmer: {{ countByRole('FARMER') }}</span>
+          <span class="badge bg-info text-dark px-3 py-2">Warehouse: {{ countByRole('WAREHOUSE') }}</span>
+          <span class="badge bg-primary px-3 py-2">Dispatcher: {{ countByRole('DISPATCHER') }}</span>
+          <span class="badge bg-warning text-dark px-3 py-2">Driver: {{ countByRole('DRIVER') }}</span>
+          <span class="badge bg-secondary px-3 py-2">Inspector: {{ countByRole('INSPECTOR') }}</span>
+          <span class="badge bg-success px-3 py-2">Buyer: {{ countByRole('BUYER') }}</span>
+          <span class="badge bg-danger px-3 py-2">Admin: {{ countByRole('ADMIN') }}</span>
+          <span class="badge bg-dark px-3 py-2">Auditor: {{ countByRole('AUDITOR') }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Quick Links</h5>
+        <a routerLink="/admin/users" class="d-block">→ Manage users &amp; roles</a>
+        <a routerLink="/admin/warehouses" class="d-block">→ Configure warehouses</a>
+        <a routerLink="/admin/vehicles" class="d-block">→ Manage fleet</a>
+        <a routerLink="/admin/reports" class="d-block">→ Generate reports</a>
+        <a routerLink="/admin/audit-logs" class="d-block">→ Audit logs</a>
+      </div>
+    </div>
+  </div>
+</div>

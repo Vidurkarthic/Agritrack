@@ -1,0 +1,82 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Welcome, {{ user?.name }}</h3>
+    <small class="text-muted" *ngIf="farmer">{{ farmer.farmLocation }}</small>
+  </div>
+  <span class="badge bg-success">FARMER</span>
+</div>
+
+<div *ngIf="noProfile" class="alert alert-warning">
+  <i class="bi bi-exclamation-circle"></i>
+  Complete your farmer profile to start using AgriTrack.
+  <a routerLink="/farmer/profile" class="alert-link ms-1">Go to profile</a>
+</div>
+
+<div *ngIf="!noProfile">
+  <!-- Stat cards -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm">
+        <div class="card-body">
+          <div class="label">Total Consignments</div>
+          <div class="value">{{ consignments.length }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+        <div class="card-body">
+          <div class="label">In Transit / Warehouse</div>
+          <div class="value">{{ count('IN_TRANSIT') + count('AT_WAREHOUSE') }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm" style="border-left-color:#dc3545;">
+        <div class="card-body">
+          <div class="label">Spoiled</div>
+          <div class="value">{{ count('SPOILED') }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm" style="border-left-color:#198754;">
+        <div class="card-body">
+          <div class="label">Total Payments</div>
+          <div class="value">&#8377; {{ totalPayments | number:'1.0-0' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent consignments -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="card-title mb-0">Recent Consignments</h5>
+        <a routerLink="/farmer/consignments" class="btn btn-sm btn-outline-primary">View all</a>
+      </div>
+
+      <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading...</div>
+      <div *ngIf="!loading && recent.length === 0" class="text-muted">
+        No consignments yet.
+        <a routerLink="/farmer/consignments" class="alert-link">Create your first consignment</a>.
+      </div>
+
+      <div *ngIf="!loading && recent.length > 0" class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>ID</th><th>Produce</th><th>Qty (Kg)</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let c of recent">
+              <td>#{{ c.consignmentId }}</td>
+              <td>{{ c.produceType }}</td>
+              <td>{{ c.quantityKg }}</td>
+              <td><span class="badge" [ngClass]="statusBadge(c.status)">{{ c.status }}</span></td>
+              <td><small class="text-muted">{{ c.createdAt | date:'short' }}</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

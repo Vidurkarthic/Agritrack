@@ -1,0 +1,19 @@
+# Node dependencies
+**/node_modules/
+
+# Java / Maven build output
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Local config
+.claude/
+.vscode/
+.idea/
+logs/
+
+# Misc
+*.log
+.DS_Store

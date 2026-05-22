@@ -1,0 +1,117 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">My Delivery Manifests</h3>
+  <button class="btn btn-outline-primary btn-sm" (click)="load()" [disabled]="loading">
+    <i class="bi bi-arrow-clockwise"></i> Refresh
+  </button>
+</div>
+
+<div class="alert alert-info py-2 small">
+  <i class="bi bi-info-circle"></i>
+  Manifests are created by the <strong>Dispatcher</strong>. Pick one up, update the status as you progress (<em>IN_TRANSIT</em>), and capture <strong>Proof of Receipt</strong> at the buyer's location. The buyer then confirms the delivery on their side.
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success py-2 small" *ngIf="success">{{ success }}</div>
+
+<!-- Status update form -->
+<div *ngIf="mode === 'status'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-arrow-repeat text-primary"></i> Update Status &mdash; Manifest #{{ editingId }}</h5>
+    <form [formGroup]="statusForm" (ngSubmit)="submitStatus()">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label">New Status</label>
+          <select class="form-select" formControlName="status">
+            <option *ngFor="let s of manifestStatuses" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="saving">{{ saving ? 'Updating...' : 'Update Status' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- POR capture form -->
+<div *ngIf="mode === 'pod'" class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><i class="bi bi-pen text-success"></i> Capture Proof of Receipt &mdash; Manifest #{{ editingId }}</h5>
+    <p class="text-muted small">Submitting this will mark the manifest as DELIVERED automatically.</p>
+    <form [formGroup]="podForm" (ngSubmit)="submitPod()">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <label class="form-label">Buyer ID</label>
+          <input type="number" class="form-control" formControlName="buyerId" min="1">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Received By (name)</label>
+          <input class="form-control" formControlName="receivedBy" placeholder="Recipient name">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">POD Type</label>
+          <select class="form-select" formControlName="podType">
+            <option value="SIGNATURE">SIGNATURE</option>
+            <option value="PHOTO">PHOTO</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">POD URI / Reference</label>
+          <input class="form-control" formControlName="podUri" placeholder="e.g. signature://manifest-12-2026">
+          <small class="text-muted">Path to uploaded signature/photo, or any unique reference.</small>
+        </div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-success me-2" [disabled]="saving">{{ saving ? 'Capturing...' : 'Capture POR & Mark Delivered' }}</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- POR view (after capture) -->
+<div *ngIf="mode === 'pod-view' && selectedReceipt" class="card shadow-sm mb-3 border-success">
+  <div class="card-body">
+    <h5 class="card-title text-success"><i class="bi bi-check-circle-fill"></i> Proof of Receipt #{{ selectedReceipt.receiptId }} captured</h5>
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Manifest</dt><dd class="col-sm-9">#{{ selectedReceipt.manifestId }}</dd>
+      <dt class="col-sm-3">Buyer</dt><dd class="col-sm-9">{{ selectedReceipt.buyerName }} (#{{ selectedReceipt.buyerId }})</dd>
+      <dt class="col-sm-3">Received By</dt><dd class="col-sm-9">{{ selectedReceipt.receivedBy }}</dd>
+      <dt class="col-sm-3">POD Type</dt><dd class="col-sm-9">{{ selectedReceipt.podType }}</dd>
+      <dt class="col-sm-3">POD URI</dt><dd class="col-sm-9"><code>{{ selectedReceipt.podUri }}</code></dd>
+      <dt class="col-sm-3">Received At</dt><dd class="col-sm-9">{{ selectedReceipt.receivedAt | date:'medium' }}</dd>
+    </dl>
+    <button class="btn btn-outline-secondary mt-3" (click)="cancel()">Done</button>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading manifests...</div>
+    <div *ngIf="!loading && manifests.length === 0" class="text-muted">No manifests assigned yet.</div>
+
+    <div *ngIf="!loading && manifests.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>ID</th><th>Route</th><th>Vehicle</th><th>Consignments</th><th>Status</th><th>Created</th><th class="text-end">Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of manifests">
+            <td>#{{ m.manifestId }}</td>
+            <td>Route #{{ m.routeId }}</td>
+            <td><strong>{{ m.vehicleRegNumber }}</strong></td>
+            <td><small>{{ (m.consignmentIds || []).join(', ') || '—' }}</small></td>
+            <td><span class="badge" [ngClass]="manifestBadge(m.status)">{{ m.status }}</span></td>
+            <td><small class="text-muted">{{ m.createdAt | date:'short' }}</small></td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary me-1" (click)="openStatus(m)" title="Update status"><i class="bi bi-arrow-repeat"></i></button>
+              <button class="btn btn-sm btn-outline-success" (click)="openPod(m)" title="Capture POR" [disabled]="m.status === 'DELIVERED' || m.status === 'CLOSED'"><i class="bi bi-pen"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

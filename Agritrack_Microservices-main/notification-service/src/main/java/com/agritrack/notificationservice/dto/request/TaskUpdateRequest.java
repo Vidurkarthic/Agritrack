@@ -1,0 +1,17 @@
+package com.agritrack.notificationservice.dto.request;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@NoArgsConstructor
+public class TaskUpdateRequest {
+
+    private Long assignedTo;
+    private Long relatedEntityId;
+    private String description;
+    private LocalDate dueDate;
+}

@@ -1,0 +1,31 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <h3 class="page-title mb-0">Audit Logs</h3>
+  <button class="btn btn-outline-primary btn-sm" (click)="load()" [disabled]="loading">
+    <i class="bi bi-arrow-clockwise"></i> Refresh
+  </button>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div *ngIf="loading" class="text-muted"><i class="bi bi-arrow-clockwise"></i> Loading audit logs...</div>
+    <div *ngIf="!loading && logs.length === 0" class="text-muted">No audit log entries yet.</div>
+
+    <div *ngIf="!loading && logs.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>ID</th><th>User</th><th>Action</th><th>Entity</th><th>Entity ID</th><th>Timestamp</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let l of logs">
+            <td>#{{ l.auditId }}</td>
+            <td>#{{ l.userId }}</td>
+            <td><span class="badge bg-primary">{{ l.action }}</span></td>
+            <td>{{ l.entity }}</td>
+            <td>{{ l.entityId }}</td>
+            <td><small class="text-muted">{{ l.timestamp | date:'medium' }}</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

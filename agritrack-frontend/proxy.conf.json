@@ -1,0 +1,18 @@
+{
+  "/auth": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/farmers": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/consignments": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/warehouses": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/vehicles": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/routes": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/delivery": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/inspections": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/spoilage": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/compliance": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/notifications": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/tasks": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/kpis": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/reports": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/audit-packages": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" },
+  "/analytics": { "target": "http://localhost:9191", "secure": false, "changeOrigin": true, "logLevel": "debug" }
+}
