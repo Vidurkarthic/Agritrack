@@ -1,0 +1,201 @@
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="page-title mb-0">Consignments</h3>
+    <small class="text-muted">Read-only view — see what's available before assigning loads.</small>
+  </div>
+  <span class="badge bg-success">DISPATCHER</span>
+</div>
+
+<div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body">
+        <div class="label">Total Consignments</div>
+        <div class="value">{{ consignments.length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#0d6efd;">
+      <div class="card-body">
+        <div class="label">Ready to Dispatch</div>
+        <div class="value">{{ readyToDispatchCount }}</div>
+        <small class="text-muted">IN_STORAGE</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card card-stat shadow-sm" style="border-left-color:#ffc107;">
+      <div class="card-body">
+        <div class="label">In Transit</div>
+        <div class="value">{{ inTransitCount }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter bar -->
+<div class="card shadow-sm mb-3">
+  <div class="card-body py-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Status</label>
+        <select class="form-select form-select-sm" [(ngModel)]="statusFilter">
+          <option *ngFor="let s of statuses" [value]="s">{{ s === 'ALL' ? 'All statuses' : s }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small mb-1">Search</label>
+        <input type="text"
+               class="form-control form-control-sm"
+               placeholder="Filter by ID, farmer name, or produce..."
+               [(ngModel)]="searchTerm" />
+      </div>
+      <div class="col-md-3 d-flex gap-2 justify-content-end">
+        <button class="btn btn-sm btn-outline-secondary" (click)="clearFilters()">
+          <i class="bi bi-x-circle"></i> Clear
+        </button>
+        <button class="btn btn-sm btn-outline-primary" (click)="loadList()" [disabled]="loading">
+          <i class="bi bi-arrow-clockwise"></i> Refresh
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <div *ngIf="loading" class="text-muted">
+      <i class="bi bi-arrow-clockwise"></i> Loading consignments...
+    </div>
+
+    <div *ngIf="!loading && filtered.length === 0 && !error" class="text-center text-muted py-5">
+      <i class="bi bi-inbox" style="font-size:2.5rem; opacity:0.4;"></i>
+      <p class="mb-1 mt-2">No consignments match your filters.</p>
+      <button class="btn btn-sm btn-outline-secondary mt-2"
+              (click)="clearFilters()"
+              *ngIf="statusFilter !== 'ALL' || searchTerm">
+        Clear filters
+      </button>
+    </div>
+
+    <div *ngIf="!loading && filtered.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Farmer</th>
+            <th>Produce</th>
+            <th class="text-end">Quantity (kg)</th>
+            <th>Harvest date</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th class="text-end"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of filtered" style="cursor:pointer;" (click)="openDetail(c)">
+            <td><strong>#{{ c.consignmentId }}</strong></td>
+            <td>
+              {{ c.farmerName }}
+              <small class="text-muted d-block">Farmer #{{ c.farmerId }}</small>
+            </td>
+            <td>{{ c.produceType }}</td>
+            <td class="text-end">{{ c.quantityKg | number:'1.0-2' }}</td>
+            <td><small>{{ c.harvestDate | date:'mediumDate' }}</small></td>
+            <td><span class="badge" [ngClass]="badge(c.status)">{{ c.status }}</span></td>
+            <td><small>{{ c.createdAt | date:'short' }}</small></td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary"
+                      (click)="$event.stopPropagation(); openDetail(c)">
+                <i class="bi bi-eye"></i> View
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-muted small mt-2">
+        Showing {{ filtered.length }} of {{ consignments.length }} consignment(s).
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div class="modal d-block" tabindex="-1" *ngIf="selected"
+     style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-box-seam"></i> Consignment #{{ selected.consignmentId }}
+        </h5>
+        <button type="button" class="btn-close" (click)="closeDetail()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="loadingDetail" class="text-muted small mb-2">
+          <i class="bi bi-arrow-clockwise"></i> Refreshing latest details...
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-5 text-muted">Current status</div>
+          <div class="col-7">
+            <span class="badge" [ngClass]="badge(selected.status)">{{ selected.status }}</span>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted">Farmer</div>
+          <div class="col-7">
+            {{ selected.farmerName }}
+            <small class="text-muted">(#{{ selected.farmerId }})</small>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted">Produce type</div>
+          <div class="col-7">{{ selected.produceType }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted">Quantity</div>
+          <div class="col-7">{{ selected.quantityKg | number:'1.0-2' }} kg</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted">Harvest date</div>
+          <div class="col-7">{{ selected.harvestDate | date:'mediumDate' }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted">Created at</div>
+          <div class="col-7">{{ selected.createdAt | date:'medium' }}</div>
+        </div>
+
+        <div class="alert alert-info py-2 small mt-3 mb-0"
+             *ngIf="selected.status?.toString()?.toUpperCase() === 'IN_STORAGE'">
+          <i class="bi bi-info-circle"></i>
+          This consignment is in storage and ready to be loaded into a route.
+          <a routerLink="/dispatcher/assignments" class="alert-link">Create a load assignment</a>.
+        </div>
+
+        <div class="alert alert-warning py-2 small mt-3 mb-0"
+             *ngIf="selected.status?.toString()?.toUpperCase() === 'IN_TRANSIT'">
+          <i class="bi bi-truck"></i>
+          Currently in transit. Track delivery on the manifest screen.
+        </div>
+
+        <div class="alert alert-secondary py-2 small mt-3 mb-0"
+             *ngIf="selected.status?.toString()?.toUpperCase() === 'REGISTERED'">
+          <i class="bi bi-clock-history"></i>
+          Not yet received by a warehouse — cannot be dispatched.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" (click)="closeDetail()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

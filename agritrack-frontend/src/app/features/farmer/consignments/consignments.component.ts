@@ -15,7 +15,8 @@ type Mode = 'none' | 'create' | 'edit' | 'status' | 'close';
   selector: 'app-consignments',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
-  templateUrl: './consignments.component.html'
+  templateUrl: './consignments.component.html',
+  styleUrls: ['./consignments.component.css']
 })
 export class ConsignmentsComponent implements OnInit {
   private fb = inject(FormBuilder);

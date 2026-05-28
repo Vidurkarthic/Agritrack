@@ -1,5 +1,6 @@
-<div class="d-flex">
+<!--<div class="d-flex">-->
   <!-- Role-aware sidebar -->
+   <!--
   <nav class="sidebar" style="width:240px;">
     <div class="brand">
       <i class="bi bi-tree-fill text-success"></i> AgriTrack
@@ -13,12 +14,14 @@
       <i class="bi {{ item.icon }} me-2"></i>{{ item.label }}
     </a>
   </nav>
-
+-->
   <!-- Main area -->
+   <!--
   <div class="flex-grow-1 d-flex flex-column" style="min-height:100vh;">
     <div class="topbar d-flex justify-content-between align-items-center">
       <div class="page-title">Welcome, {{ user?.name }}</div>
       <div class="d-flex align-items-center gap-3">
+        <app-notification-bell></app-notification-bell>
         <span class="badge bg-success badge-role">{{ user?.role }}</span>
         <button class="btn btn-sm btn-outline-danger" (click)="logout()">
           <i class="bi bi-box-arrow-right"></i> Logout
@@ -27,6 +30,72 @@
     </div>
 
     <div class="p-4 flex-grow-1">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+-->
+<div class="d-flex app-shell">
+  <!-- Role-aware sidebar -->
+  <nav class="sidebar">
+    <div class="brand">
+      AgriTrack
+    </div>
+
+    <div class="sidebar-role">
+      <i class="bi bi-person-badge"></i>
+      <span>{{ user?.role }} DASHBOARD</span>
+    </div>
+
+    <div class="sidebar-nav">
+      <a *ngFor="let item of navItems"
+         [routerLink]="fullPath(item)"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: item.path === '' }">
+        <i class="bi {{ item.icon }}"></i>
+        <span>{{ item.label }}</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-text">
+        <i class="bi bi-shield-check"></i>
+        <span>Secure Logistics</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main area -->
+  <div class="flex-grow-1 d-flex flex-column main-area">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="page-title">
+          <span class="welcome-greeting">Welcome back,</span>
+          <span class="welcome-name">{{ user?.name }}</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <app-notification-bell></app-notification-bell>
+
+        <div class="user-chip">
+          <div class="user-avatar">
+            {{ (user?.name || 'U') | slice:0:1 }}
+          </div>
+          <div class="user-meta">
+            <span class="user-name">{{ user?.name }}</span>
+            <span class="user-role">{{ user?.role }}</span>
+          </div>
+        </div>
+
+        <button class="btn btn-logout" (click)="logout()" title="Logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span class="d-none d-md-inline">Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content flex-grow-1 fade-in">
       <router-outlet></router-outlet>
     </div>
   </div>

@@ -1,6 +1,8 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Subscription, interval, merge, startWith } from 'rxjs';
 import { NotificationService } from '../../../core/services/notification.service';
+import { NotificationSignalService } from '../../../core/services/notification-signal.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { NotificationResponse } from '../../../core/models/notification.model';
 
@@ -10,19 +12,28 @@ import { NotificationResponse } from '../../../core/models/notification.model';
   imports: [CommonModule],
   templateUrl: './notifications.component.html'
 })
-export class NotificationsComponent implements OnInit {
+export class NotificationsComponent implements OnInit, OnDestroy {
   private notif = inject(NotificationService);
+  private bus = inject(NotificationSignalService);
   private auth = inject(AuthService);
 
   user = this.auth.currentUser();
   notifications: NotificationResponse[] = [];
   loading = false; error = '';
+  private sub?: Subscription;
 
   get unreadCount(): number {
     return this.notifications.filter(n => (n.status || '').toUpperCase() === 'UNREAD').length;
   }
 
-  ngOnInit(): void { this.load(); }
+  ngOnInit(): void {
+    // Initial load + auto-refresh every 8s + immediate refresh on action signals
+    this.sub = merge(this.bus.refresh$)
+      .pipe(startWith(0))
+      .subscribe(() => this.load());
+  }
+
+  ngOnDestroy(): void { this.sub?.unsubscribe(); }
 
   load(): void {
     this.loading = true; this.error = '';

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/core/services/notification-signal.service.ts"],
+  "sourcesContent": ["import { Injectable } from '@angular/core';\nimport { Subject } from 'rxjs';\n\n/**\n * Lightweight cross-component signal that any feature can emit after a successful\n * create/update/delete action. The NotificationBell subscribes to it so the bell\n * refreshes its list within ~1 second (instead of waiting for the next 8s poll).\n *\n * Usage:\n *   constructor(private bus: NotificationSignalService) {}\n *   ...\n *   .subscribe(() => { ...; this.bus.refresh(); });\n */\n@Injectable({ providedIn: 'root' })\nexport class NotificationSignalService {\n  private readonly subject = new Subject<void>();\n  readonly refresh$ = this.subject.asObservable();\n\n  /** Tell every subscriber (currently the bell) to re-fetch notifications now. */\n  refresh(): void {\n    this.subject.next();\n  }\n}\n"],
+  "mappings": ";;;;;;AAcM,IAAO,4BAAP,MAAO,2BAAyB;EADtC,cAAA;AAEmB,SAAA,UAAU,IAAI,QAAO;AAC7B,SAAA,WAAW,KAAK,QAAQ,aAAY;;;EAG7C,UAAO;AACL,SAAK,QAAQ,KAAI;EACnB;;;uBAPW,4BAAyB;IAAA;EAAA;;4EAAzB,4BAAyB,SAAzB,2BAAyB,WAAA,YADZ,OAAM,CAAA;EAAA;;",
+  "names": []
+}

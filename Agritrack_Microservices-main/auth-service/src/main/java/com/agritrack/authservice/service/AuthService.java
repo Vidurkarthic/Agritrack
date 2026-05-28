@@ -16,4 +16,5 @@ public interface AuthService {
     UserResponse updateUserRole(Long id, UpdateRoleRequest request);
     List<AuditLogResponse> getAuditLogs();
     UserResponse getUserById(Long id);
+    UserResponse getUserByEmail(String email);
 }

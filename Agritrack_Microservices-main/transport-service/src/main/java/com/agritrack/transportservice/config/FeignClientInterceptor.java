@@ -14,7 +14,8 @@ public class FeignClientInterceptor {
     @Bean
     public RequestInterceptor requestInterceptor() {
         return (RequestTemplate template) -> {
-            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder
+                    .getRequestAttributes();
             if (attributes != null) {
                 HttpServletRequest request = attributes.getRequest();
                 String authHeader = request.getHeader("Authorization");
@@ -24,8 +25,10 @@ public class FeignClientInterceptor {
                 // Also forward gateway headers
                 String email = request.getHeader("X-User-Email");
                 String role = request.getHeader("X-User-Role");
-                if (email != null) template.header("X-User-Email", email);
-                if (role != null) template.header("X-User-Role", role);
+                if (email != null)
+                    template.header("X-User-Email", email);
+                if (role != null)
+                    template.header("X-User-Role", role);
             }
         };
     }

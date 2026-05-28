@@ -50,6 +50,7 @@ export const routes: Routes = [
     loadComponent: layout,
     children: [
       { path: '',              loadComponent: () => import('./features/dispatcher/dashboard/dispatcher-dashboard.component').then(m => m.DispatcherDashboardComponent) },
+      { path: 'consignments',  loadComponent: () => import('./features/dispatcher/consignments/consignments.component').then(m => m.DispatcherConsignmentsComponent) },
       { path: 'routes',        loadComponent: () => import('./features/dispatcher/routes/routes.component').then(m => m.RoutesComponent) },
       { path: 'assignments',   loadComponent: () => import('./features/dispatcher/assignments/assignments.component').then(m => m.AssignmentsComponent) },
       { path: 'manifests',     loadComponent: () => import('./features/dispatcher/manifests/manifests.component').then(m => m.DispatcherManifestsComponent) },

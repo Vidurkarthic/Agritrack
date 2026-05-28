@@ -14,7 +14,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Service @RequiredArgsConstructor
+@Service
+@RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final AuditLogRepository auditLogRepository;
@@ -44,7 +45,10 @@ public class AuthServiceImpl implements AuthService {
         return userMapper.toLoginResponse(user, token);
     }
 
-    @Override public void logout(String token) { jwtTokenProvider.invalidateToken(token); }
+    @Override
+    public void logout(String token) {
+        jwtTokenProvider.invalidateToken(token);
+    }
 
     @Override
     public void forgotPassword(ForgotPasswordRequest request) {
@@ -76,10 +80,14 @@ public class AuthServiceImpl implements AuthService {
     public UserResponse updateUser(Long id, UpdateUserRequest request) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", id));
-        if (request.getName() != null) user.setName(request.getName());
-        if (request.getEmail() != null) user.setEmail(request.getEmail());
-        if (request.getPhone() != null) user.setPhone(request.getPhone());
-        if (request.getStatus() != null) user.setStatus(User.Status.valueOf(request.getStatus()));
+        if (request.getName() != null)
+            user.setName(request.getName());
+        if (request.getEmail() != null)
+            user.setEmail(request.getEmail());
+        if (request.getPhone() != null)
+            user.setPhone(request.getPhone());
+        if (request.getStatus() != null)
+            user.setStatus(User.Status.valueOf(request.getStatus()));
         return userMapper.toResponse(userRepository.save(user));
     }
 
@@ -105,6 +113,13 @@ public class AuthServiceImpl implements AuthService {
     public UserResponse getUserById(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", id));
+        return userMapper.toResponse(user);
+    }
+
+    @Override
+    public UserResponse getUserByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
         return userMapper.toResponse(user);
     }
 }

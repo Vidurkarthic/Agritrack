@@ -26,6 +26,7 @@ export const ROLE_NAV: Record<Role, NavItem[]> = {
   ],
   DISPATCHER: [
     { label: 'Dashboard',         icon: 'bi-house-door',   path: '',              title: 'Dispatcher Dashboard' },
+    { label: 'Consignments',      icon: 'bi-box-seam',     path: 'consignments',  title: 'Consignments' },
     { label: 'Routes',            icon: 'bi-signpost-split', path: 'routes',      title: 'Route Plans' },
     { label: 'Load Assignments',  icon: 'bi-boxes',        path: 'assignments',   title: 'Load Assignments' },
     { label: 'Delivery Manifests', icon: 'bi-clipboard-data', path: 'manifests',  title: 'Delivery Manifests' },

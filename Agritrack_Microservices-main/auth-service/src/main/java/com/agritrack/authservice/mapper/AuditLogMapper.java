@@ -8,10 +8,14 @@ import org.springframework.stereotype.Component;
 public class AuditLogMapper {
     public AuditLogResponse toResponse(AuditLog log) {
         AuditLogResponse r = new AuditLogResponse();
-        r.setAuditId(log.getAuditId()); r.setUserId(log.getUser().getUserId());
-        r.setUserName(log.getUser().getName()); r.setAction(log.getAction());
-        r.setResourceType(log.getResourceType()); r.setResourceId(log.getResourceId());
-        r.setDetails(log.getDetails()); r.setTimestamp(log.getTimestamp());
+        r.setAuditId(log.getAuditId());
+        r.setUserId(log.getUser().getUserId());
+        r.setUserName(log.getUser().getName());
+        r.setAction(log.getAction());
+        r.setResourceType(log.getResourceType());
+        r.setResourceId(log.getResourceId());
+        r.setDetails(log.getDetails());
+        r.setTimestamp(log.getTimestamp());
         return r;
     }
 }

@@ -11,7 +11,8 @@ import { ConsignmentResponse, ConsignmentStatus } from '../../../core/models/con
   selector: 'app-farmer-dashboard',
   standalone: true,
   imports: [CommonModule, RouterLink],
-  templateUrl: './farmer-dashboard.component.html'
+  templateUrl: './farmer-dashboard.component.html',
+  styleUrls: ['./farmer-dashboard.component.css']
 })
 export class FarmerDashboardComponent implements OnInit {
   private farmerService = inject(FarmerService);

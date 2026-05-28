@@ -1,0 +1,127 @@
+/* ===========================================
+   FARMER DASHBOARD - Custom Theme
+   (Most layout handled by Bootstrap)
+   =========================================== */
+
+/* Text colors */
+.text-success-dark { color: #1B4332; }
+.text-success-light { color: #D8F3DC; }
+
+/* Header icon box */
+.dash-icon-box {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #2D6A4F, #52B788);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 8px 20px rgba(45, 106, 79, 0.25);
+}
+
+/* Role badge */
+.role-badge {
+  background: linear-gradient(135deg, #2D6A4F, #52B788);
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);
+}
+
+/* Stat cards */
+.stat-card {
+  border-radius: 14px;
+  border-left: 4px solid #52B788 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(27, 67, 50, 0.1) !important;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* Color variants */
+.stat-green { border-left-color: #52B788 !important; }
+.stat-green .stat-icon { background: #D8F3DC; color: #2D6A4F; }
+
+.stat-blue { border-left-color: #1B7AAB !important; }
+.stat-blue .stat-icon { background: #E3F2FD; color: #1B7AAB; }
+
+.stat-red { border-left-color: #C0392B !important; }
+.stat-red .stat-icon { background: #FDECEA; color: #C0392B; }
+
+.stat-gold { border-left-color: #E6A23C !important; }
+.stat-gold .stat-icon { background: #FDF6E3; color: #B88A45; }
+
+/* View All button */
+.btn-soft-success {
+  background: #D8F3DC;
+  color: #2D6A4F;
+  border: 1px solid rgba(82, 183, 136, 0.3);
+  transition: all 0.2s ease;
+}
+.btn-soft-success:hover {
+  background: #2D6A4F;
+  color: #fff;
+  border-color: #2D6A4F;
+}
+
+/* Produce cell icon */
+.produce-icon {
+  width: 32px;
+  height: 32px;
+  background: #D8F3DC;
+  color: #2D6A4F;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* Status pills - soft theme overrides */
+.status-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.4em 0.8em;
+  letter-spacing: 0.3px;
+}
+.status-pill.bg-success,
+.status-pill.bg-primary {
+  background: #D8F3DC !important;
+  color: #2D6A4F !important;
+}
+.status-pill.bg-info {
+  background: #E3F2FD !important;
+  color: #1B7AAB !important;
+}
+.status-pill.bg-warning {
+  background: #FDF6E3 !important;
+  color: #B88A45 !important;
+}
+.status-pill.bg-danger {
+  background: #FDECEA !important;
+  color: #C0392B !important;
+}
+.status-pill.bg-secondary {
+  background: #ECEFF1 !important;
+  color: #546E7A !important;
+}
+
+/* Table hover */
+.table tbody tr:hover {
+  background-color: rgba(82, 183, 136, 0.05);
+}

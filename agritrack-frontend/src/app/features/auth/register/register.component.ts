@@ -9,14 +9,15 @@ import { ALL_ROLES, Role } from '../../../core/models/role.model';
   selector: 'app-register',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
-  templateUrl: './register.component.html'
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.css']
 })
 export class RegisterComponent {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  roles = ALL_ROLES;
+  roles = ALL_ROLES.filter(r => r !== 'ADMIN');
   loading = false;
   error = '';
   success = '';
