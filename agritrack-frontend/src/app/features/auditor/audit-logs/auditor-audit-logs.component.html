@@ -18,14 +18,28 @@
 
     <div *ngIf="!loading && logs.length > 0" class="table-responsive">
       <table class="table table-hover align-middle">
-        <thead><tr><th>ID</th><th>User</th><th>Action</th><th>Entity</th><th>Entity ID</th><th>Timestamp</th></tr></thead>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Action</th>
+            <th>Resource</th>
+            <th>Resource ID</th>
+            <th>Details</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
         <tbody>
           <tr *ngFor="let l of logs">
             <td>#{{ l.auditId }}</td>
-            <td>#{{ l.userId }}</td>
+            <td>
+              {{ l.userName }}
+              <small class="text-muted">(#{{ l.userId }})</small>
+            </td>
             <td><span class="badge bg-primary">{{ l.action }}</span></td>
-            <td>{{ l.entity }}</td>
-            <td>{{ l.entityId }}</td>
+            <td>{{ l.resourceType }}</td>
+            <td>{{ l.resourceId }}</td>
+            <td><small class="text-muted">{{ l.details }}</small></td>
             <td><small class="text-muted">{{ l.timestamp | date:'medium' }}</small></td>
           </tr>
         </tbody>

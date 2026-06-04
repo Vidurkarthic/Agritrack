@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/app/core/models/role.model.ts"],
-  "sourcesContent": ["export type Role =\r\n  | 'FARMER'\r\n  | 'WAREHOUSE'\r\n  | 'DISPATCHER'\r\n  | 'DRIVER'\r\n  | 'INSPECTOR'\r\n  | 'BUYER'\r\n  | 'ADMIN'\r\n  | 'AUDITOR';\r\n\r\nexport const ALL_ROLES: Role[] = [\r\n  'FARMER', 'WAREHOUSE', 'DISPATCHER', 'DRIVER', 'INSPECTOR', 'BUYER', 'ADMIN', 'AUDITOR'\r\n];\r\n\r\nexport const ROLE_HOME: Record<Role, string> = {\r\n  FARMER: '/farmer',\r\n  WAREHOUSE: '/warehouse',\r\n  DISPATCHER: '/dispatcher',\r\n  DRIVER: '/driver',\r\n  INSPECTOR: '/inspector',\r\n  BUYER: '/buyer',\r\n  ADMIN: '/admin',\r\n  AUDITOR: '/auditor'\r\n};\r\n"],
-  "mappings": ";AAUO,IAAM,YAAoB;EAC/B;EAAU;EAAa;EAAc;EAAU;EAAa;EAAS;EAAS;;AAGzE,IAAM,YAAkC;EAC7C,QAAQ;EACR,WAAW;EACX,YAAY;EACZ,QAAQ;EACR,WAAW;EACX,OAAO;EACP,OAAO;EACP,SAAS;;",
-  "names": []
-}

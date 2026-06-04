@@ -44,7 +44,55 @@ function Register-OrLogin {
     return $null
 }
 
+# --- Locate the MySQL client (PATH first, then common install locations) ---
+function Get-MySqlPath {
+    $m = (Get-Command mysql -ErrorAction SilentlyContinue).Source
+    if ($m) { return $m }
+    foreach ($root in @('C:\Program Files\MySQL', 'C:\Program Files\MariaDB', 'C:\xampp\mysql\bin', 'C:\ProgramData\MySQL')) {
+        if (Test-Path $root) {
+            $c = Get-ChildItem $root -Recurse -Filter mysql.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($c) { return $c.FullName }
+        }
+    }
+    return $null
+}
+
+# --- Wipe every table in all agritrack* schemas so seeding starts clean ---
+# Uses TRUNCATE (with FK checks disabled) so auto-increment ids reset to 1,
+# matching the `else { 1 }` id fallbacks used throughout this script.
+function Clear-AllTables {
+    param(
+        [string]$DbUser = 'root', [string]$DbPass = 'root',
+        [string]$DbHost = 'localhost', [int]$DbPort = 3306,
+        [string]$SchemaLike = 'agritrack%'
+    )
+    Write-Host ""
+    Write-Host "Clearing existing data (all tables in $SchemaLike schemas)..." -ForegroundColor Cyan
+    $mysql = Get-MySqlPath
+    if (-not $mysql) {
+        Write-Host "  WARNING: mysql client not found - skipping clear. Data will be added on top of existing rows." -ForegroundColor Yellow
+        return
+    }
+    $listQuery = "SELECT CONCAT('``', TABLE_SCHEMA, '``.``', TABLE_NAME, '``') FROM information_schema.TABLES WHERE TABLE_SCHEMA LIKE '$SchemaLike' AND TABLE_TYPE = 'BASE TABLE';"
+    $tables = & $mysql -h $DbHost -P $DbPort -u $DbUser "-p$DbPass" -N -B -e $listQuery 2>$null | Where-Object { $_ }
+    if (-not $tables) {
+        Write-Host "  No tables found (databases may not be created yet) - nothing to clear." -ForegroundColor DarkGray
+        return
+    }
+    $truncates = ($tables | ForEach-Object { "TRUNCATE TABLE $_;" }) -join "`n"
+    $sql = "SET FOREIGN_KEY_CHECKS = 0;`n$truncates`nSET FOREIGN_KEY_CHECKS = 1;"
+    $sql | & $mysql -h $DbHost -P $DbPort -u $DbUser "-p$DbPass" 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host ("  Cleared {0} table(s)." -f $tables.Count) -ForegroundColor Green
+    } else {
+        Write-Host "  WARNING: clear command reported errors - check MySQL is running and credentials are correct." -ForegroundColor Yellow
+    }
+}
+
 Write-Host "=== AGRITRACK DEMO SEEDING ===" -ForegroundColor Cyan
+
+# 0. Clear all existing data before seeding
+Clear-AllTables
 
 # 1. Provision one user per role
 $admin      = Register-OrLogin "Demo Admin"      "admin@demo.com"      "ADMIN"
@@ -71,10 +119,11 @@ if ($farmer) {
 }
 Write-Host "  farmerId = $farmerId" -ForegroundColor DarkGray
 
-# 3 consignments
-$c1 = Call POST "/consignments/create" @{ farmerId=$farmerId; produceType="Tomato"; quantityKg=500.0; pricePerKg=25.0; harvestDate="2026-05-15" } -Token $at -Ok @(201)
-$c2 = Call POST "/consignments/create" @{ farmerId=$farmerId; produceType="Onion";  quantityKg=300.0; pricePerKg=18.0; harvestDate="2026-05-18" } -Token $at -Ok @(201)
-$c3 = Call POST "/consignments/create" @{ farmerId=$farmerId; produceType="Mango";  quantityKg=200.0; pricePerKg=60.0; harvestDate="2026-05-20" } -Token $at -Ok @(201)
+# 3 consignments — /consignments/create requires the FARMER role (not ADMIN), so use the farmer token
+$ct = if ($farmer) { $farmer.token } else { $at }
+$c1 = Call POST "/consignments/create" @{ farmerId=$farmerId; produceType="Tomato"; quantityKg=500.0; pricePerKg=25.0; harvestDate="2026-05-15" } -Token $ct -Ok @(201)
+$c2 = Call POST "/consignments/create" @{ farmerId=$farmerId; produceType="Onion";  quantityKg=300.0; pricePerKg=18.0; harvestDate="2026-05-18" } -Token $ct -Ok @(201)
+$c3 = Call POST "/consignments/create" @{ farmerId=$farmerId; produceType="Mango";  quantityKg=200.0; pricePerKg=60.0; harvestDate="2026-05-20" } -Token $ct -Ok @(201)
 $c1id = if ($c1) { $c1.data.consignmentId } else { 1 }
 $c2id = if ($c2) { $c2.data.consignmentId } else { 2 }
 $c3id = if ($c3) { $c3.data.consignmentId } else { 3 }

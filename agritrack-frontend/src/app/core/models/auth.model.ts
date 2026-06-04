@@ -55,8 +55,10 @@ export interface ResetPasswordRequest {
 export interface AuditLogResponse {
   auditId: number;
   userId: number;
+  userName: string;
   action: string;
-  entity: string;
-  entityId: number;
+  resourceType: string;
+  resourceId: number;
+  details: string;
   timestamp: string;
 }

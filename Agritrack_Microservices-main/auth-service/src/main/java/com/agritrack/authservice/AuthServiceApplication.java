@@ -17,6 +17,13 @@ public class AuthServiceApplication {
         SpringApplication.run(AuthServiceApplication.class, args);
     }
 
+
+
+
+
+
+
+    
     @Bean
     CommandLineRunner init(UserRepository userRepo, PasswordEncoder passwordEncoder) {
         return args -> {
