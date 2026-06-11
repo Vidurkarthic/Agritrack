@@ -17,3 +17,7 @@ logs/
 # Misc
 *.log
 .DS_Store
+
+#Application Properties
+**/application.properties
+**/application.yml
